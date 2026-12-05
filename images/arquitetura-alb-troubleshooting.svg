@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="760" viewBox="0 0 1280 760" role="img" aria-label="Arquitetura de troubleshooting de site atrás de ALB">
+  <defs>
+    <style>
+      .title{font:700 28px Arial,sans-serif;fill:#1f2937}
+      .sub{font:14px Arial,sans-serif;fill:#4b5563}
+      .label{font:700 14px Arial,sans-serif;fill:#1f2937}
+      .small{font:12px Arial,sans-serif;fill:#374151}
+      .tiny{font:11px Arial,sans-serif;fill:#4b5563}
+      .box{fill:#ffffff;stroke:#9ca3af;stroke-width:1.5;rx:10;ry:10}
+      .vpc{fill:#f8fafc;stroke:#64748b;stroke-width:2;rx:16;ry:16}
+      .pub{fill:#eff6ff;stroke:#60a5fa;stroke-width:1.5;stroke-dasharray:6 4;rx:12;ry:12}
+      .priv{fill:#f0fdf4;stroke:#86efac;stroke-width:1.5;stroke-dasharray:6 4;rx:12;ry:12}
+      .alb{fill:#eef2ff;stroke:#6366f1;stroke-width:2;rx:10;ry:10}
+      .ec2{fill:#fff7ed;stroke:#f59e0b;stroke-width:2;rx:10;ry:10}
+      .bad{fill:#fef2f2;stroke:#ef4444;stroke-width:2;rx:10;ry:10}
+      .ok{fill:#ecfdf5;stroke:#10b981;stroke-width:2;rx:10;ry:10}
+      .a{stroke:#4b5563;stroke-width:2.2;fill:none;marker-end:url(#m))}
+      .ab{stroke:#2563eb;stroke-width:2.2;fill:none;marker-end:url(#mb))}
+      .ar{stroke:#dc2626;stroke-width:2.2;fill:none;marker-end:url(#mr))}
+      .ag{stroke:#059669;stroke-width:2.2;fill:none;marker-end:url(#mg))}
+    </style>
+    <marker id="m" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 Z" fill="#4b5563"/></marker>
+    <marker id="mb" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 Z" fill="#2563eb"/></marker>
+    <marker id="mr" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 Z" fill="#dc2626"/></marker>
+    <marker id="mg" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 Z" fill="#059669"/></marker>
+  </defs>
+  <rect width="1280" height="760" fill="#f8fafc"/>
+  <text x="640" y="42" text-anchor="middle" class="title">Troubleshooting: Site atrás de Application Load Balancer</text>
+  <text x="640" y="68" text-anchor="middle" class="sub">Identificar falha de acesso pelo DNS do ALB, corrigir configuração e validar alta disponibilidade</text>
+
+  <rect x="60" y="150" width="150" height="90" class="box"/>
+  <text x="135" y="185" text-anchor="middle" class="label">Usuário</text>
+  <text x="135" y="208" text-anchor="middle" class="small">Internet</text>
+  <text x="135" y="226" text-anchor="middle" class="tiny">DNS do ALB</text>
+
+  <rect x="260" y="110" width="760" height="560" class="vpc"/>
+  <text x="285" y="138" class="label">VPC</text>
+
+  <rect x="300" y="155" width="680" height="120" class="pub"/>
+  <text x="320" y="177" class="small">Sub-redes públicas (2 AZs)</text>
+  <rect x="420" y="178" width="120" height="70" class="box"/>
+  <text x="480" y="206" text-anchor="middle" class="small">Internet</text>
+  <text x="480" y="224" text-anchor="middle" class="small">Gateway</text>
+
+  <rect x="610" y="170" width="220" height="90" class="alb"/>
+  <text x="720" y="202" text-anchor="middle" class="label">Application Load Balancer</text>
+  <text x="720" y="224" text-anchor="middle" class="tiny">Listener HTTP :80</text>
+  <text x="720" y="242" text-anchor="middle" class="tiny">Security Group / Rules</text>
+
+  <rect x="300" y="320" width="320" height="300" class="priv"/>
+  <text x="320" y="342" class="small">AZ 1 — sub-rede privada</text>
+  <rect x="370" y="400" width="180" height="110" class="ec2"/>
+  <text x="460" y="438" text-anchor="middle" class="label">EC2 WebServer-1</text>
+  <text x="460" y="460" text-anchor="middle" class="small">HTTP :80</text>
+  <text x="460" y="482" text-anchor="middle" class="tiny">target healthy</text>
+
+  <rect x="660" y="320" width="320" height="300" class="priv"/>
+  <text x="680" y="342" class="small">AZ 2 — sub-rede privada</text>
+  <rect x="730" y="400" width="180" height="110" class="ec2"/>
+  <text x="820" y="438" text-anchor="middle" class="label">EC2 WebServer-2</text>
+  <text x="820" y="460" text-anchor="middle" class="small">HTTP :80</text>
+  <text x="820" y="482" text-anchor="middle" class="tiny">target healthy</text>
+
+  <rect x="560" y="560" width="240" height="80" class="ok"/>
+  <text x="680" y="592" text-anchor="middle" class="label">Target Group</text>
+  <text x="680" y="614" text-anchor="middle" class="tiny">health check + 2 alvos registrados</text>
+
+  <!-- right side checks -->
+  <rect x="1050" y="150" width="200" height="150" class="bad"/>
+  <text x="1150" y="182" text-anchor="middle" class="label">Sintoma inicial</text>
+  <text x="1150" y="208" text-anchor="middle" class="small">DNS do ALB</text>
+  <text x="1150" y="230" text-anchor="middle" class="small">não responde</text>
+  <text x="1150" y="258" text-anchor="middle" class="tiny">timeout / conexão falha</text>
+  <text x="1150" y="280" text-anchor="middle" class="tiny">verificar camadas</text>
+
+  <rect x="1050" y="340" width="200" height="200" class="box"/>
+  <text x="1150" y="372" text-anchor="middle" class="label">Checklist</text>
+  <text x="1070" y="398" class="tiny">• Listener (HTTP/porta)</text>
+  <text x="1070" y="420" class="tiny">• SG do ALB (entrada 80)</text>
+  <text x="1070" y="442" class="tiny">• SG das instâncias (do ALB)</text>
+  <text x="1070" y="464" class="tiny">• Target group / health check</text>
+  <text x="1070" y="486" class="tiny">• Alvos registrados/healthy</text>
+  <text x="1070" y="508" class="tiny">• Sub-redes públicas/rotas</text>
+
+  <rect x="1050" y="570" width="200" height="90" class="ok"/>
+  <text x="1150" y="602" text-anchor="middle" class="label">Após correção</text>
+  <text x="1150" y="626" text-anchor="middle" class="tiny">site acessível + HA</text>
+  <text x="1150" y="644" text-anchor="middle" class="tiny">(falha de 1 instância ok)</text>
+
+  <!-- arrows -->
+  <path d="M210 195 L420 210" class="ar"/><text x="300" y="184" class="tiny" fill="#dc2626">antes: falha</text>
+  <path d="M540 213 L610 213" class="ab"/>
+  <path d="M700 260 L500 400" class="ag"/>
+  <path d="M740 260 L780 400" class="ag"/>
+  <path d="M460 510 L610 560" class="a"/>
+  <path d="M820 510 L750 560" class="a"/>
+  <path d="M830 215 L1050 215" class="ar"/>
+  <path d="M1150 300 L1150 340" class="a"/>
+  <path d="M1150 540 L1150 570" class="ag"/>
+
+  <text x="640" y="730" text-anchor="middle" class="tiny">Validação: acessar DNS do ALB → página responde; parar WebServer-1 → WebServer-2 atende; reiniciar WebServer-1 → ambos healthy e tráfego alterna.</text>
+</svg>
